@@ -1,0 +1,98 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+/* Toppmeny */
+header {
+    background: #1e293b;
+    padding: 25px;
+    text-align: center;
+}
+
+/* Navigasjon */
+nav {
+    padding: 15px 30px;
+}
+
+nav a {
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+nav a:hover {
+    background: #1d4ed8;
+}
+
+/* Hovedinnhold */
+main {
+    padding: 30px;
+}
+
+/* Statuskort */
+.status-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.status {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+}
+
+/* Kortene i dashboardet */
+.status-container .status {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Grønn statuslampe */
+.dot {
+    display: inline-block;
+    background: #22c55e;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+/* Historikktabell */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1e293b;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+}
+
+th {
+    background: #334155;
+}
+
+/* Tilpasning for små skjermer */
+@media (max-width: 600px) {
+    main {
+        padding: 15px;
+    }
+
+    .status-container {
+        flex-direction: column;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}

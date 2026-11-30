@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>ServerControl</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>ServerControl</h1>
+        <p>Server Dashboard</p>
+    </header>
+
+    <nav>
+        <a href="/historikk">Se målehistorikk</a>
+    </nav>
+
+    <main>
+        <h2>Velkommen!</h2>
+        <p>Raspberry Pi-serveren kjører.</p>
+
+        <div class="status">
+            <span class="dot"></span>
+            Serveren er online
+        </div>
+
+        <h2>Serverstatus</h2>
+
+        <div class="status-container">
+
+            <div class="status">
+                <h3>Oppetid</h3>
+                <p>{{ uptime }}</p>
+            </div>
+
+            <div class="status">
+                <h3>Lagringsplass</h3>
+                <p>{{ disk }}</p>
+            </div>
+
+            <div class="status">
+                <h3>Temperatur</h3>
+                <p>{{ temperature }} °C</p>
+            </div>
+
+            <div class="status">
+                <h3>Nettverksstatus</h3>
+                <p>{{ network_status }}</p>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>

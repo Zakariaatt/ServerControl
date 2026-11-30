@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>ServerControl - Historikk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>ServerControl</h1>
+    <h2>Målehistorikk</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Temperatur</th>
+            <th>Lagringsplass</th>
+            <th>Oppetid</th>
+            <th>Dato</th>
+        </tr>
+
+        {% for measurement in history %}
+        <tr>
+            <td>{{ measurement[0] }}</td>
+            <td>{{ measurement[1] }} °C</td>
+            <td>{{ measurement[2] }}</td>
+            <td>{{ measurement[3] }}</td>
+            <td>{{ measurement[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="/">Tilbake til dashboard</a></p>
+
+</body>
+</html>
