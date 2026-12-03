@@ -1,12 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="no">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ServerControl</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
-
+<script>
+    setInterval(function() {
+        location.reload();
+    }, 10000);
+</script>
 <body>
     <header>
         <h1>ServerControl</h1>
@@ -48,6 +52,7 @@
             <div class="status">
                 <h3>Nettverksstatus</h3>
                 <p>{{ network_status }}</p>
+                <p>Wi-Fi: {{ wifi_name if wifi_name else "Ikke tilkoblet Wi-Fi" }}</p>
             </div>
 
         </div>

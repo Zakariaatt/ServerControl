@@ -45,6 +45,7 @@ def home():
     network = subprocess.getoutput(
         "ping -c 1 -W 2 1.1.1.1"
     )
+    wifi_name = subprocess.getoutput("iwgetid -r")
 
     if "1 received" in network or "1 packets received" in network:
         network_status = "Tilkoblet"
@@ -58,7 +59,8 @@ def home():
         uptime=uptime,
         disk=disk_usage,
         temperature=temperature,
-        network_status=network_status
+        network_status=network_status,
+        wifi_name=wifi_name
     )
 
 @app.route("/historikk")
