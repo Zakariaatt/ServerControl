@@ -6,12 +6,14 @@
     <title>ServerControl</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
-<script>
-    setInterval(function() {
-        location.reload();
-    }, 10000);
-</script>
 <body>
+
+    <script>
+        setInterval(function() {
+            location.reload();
+        }, 10000);
+    </script>
+
     <header>
         <h1>ServerControl</h1>
         <p>Server Dashboard</p>
@@ -33,7 +35,6 @@
         <h2>Serverstatus</h2>
 
         <div class="status-container">
-
             <div class="status">
                 <h3>Oppetid</h3>
                 <p>{{ uptime }}</p>
@@ -55,7 +56,18 @@
                 <p>Wi-Fi: {{ wifi_name if wifi_name else "Ikke tilkoblet Wi-Fi" }}</p>
             </div>
 
+            <div class="status">
+                <h3>Jellyfin Status</h3>
+                <p>{{ jellyfin }}</p>
+            </div>
+            
+            <div class="status">
+                <h3>Users status</h3>
+                <p>Users: {{ users }}</p>
+                <p>Logget inn: {{ logged_in_users }}</p>
+            </div>
         </div>
     </main>
+
 </body>
 </html>

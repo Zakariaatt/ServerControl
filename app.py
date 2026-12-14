@@ -18,7 +18,7 @@ def save_status(temperature, disk, uptime):
     cursor = connection.cursor()
 
     cursor.execute(
-        "INSERT INTO server_status (temperature, disk_usage, uptime) VALUES (%s, %s, %s)",
+        "INSERT INTO server_status (temperature, disk_usage, uptime) VALUES (%s,%s,%s)",
         (temperature, disk, uptime)
     )
 
@@ -52,6 +52,18 @@ def home():
     else:
         network_status = "Ingen internettforbindelse"
 
+    jellyfin = subprocess.getoutput(
+        "systemctl status jellyfin.service | grep 'Active:' | awk '{print $2}'"
+        )
+
+    users = subprocess.getoutput(
+        "awk -F: '$3 >= 1000 && $3 < 65534 {print $1}' /etc/passwd"
+    )
+
+    logged_in_users = subprocess.getoutput(
+        "who | awk '{print $1}' | sort | uniq"
+    )
+
     save_status(temperature, disk_usage, uptime)
 
     return render_template(
@@ -60,7 +72,10 @@ def home():
         disk=disk_usage,
         temperature=temperature,
         network_status=network_status,
-        wifi_name=wifi_name
+        wifi_name=wifi_name,
+        jellyfin=jellyfin,
+        users=users,
+        logged_in_users=logged_in_users
     )
 
 @app.route("/historikk")
